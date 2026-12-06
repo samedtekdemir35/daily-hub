@@ -1,5 +1,5 @@
 // Uygulama kabuğu çevrimdışı açılsın diye. Veri istekleri (API) cache'lenmez; son veri localStorage'da.
-const CACHE = 'daily-hub-v1';
+const CACHE = 'daily-hub-v2';
 const SHELL = ['./', './index.html', './style.css', './app.js', './cards.js', './config.js',
   './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
 

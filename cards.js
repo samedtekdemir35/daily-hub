@@ -6,7 +6,8 @@ import { CONFIG } from './config.js';
 const ESPN = 'https://site.web.api.espn.com/apis/site/v2/sports';
 
 async function getJSON(url) {
-  const r = await fetch(url, { cache: 'no-store' });
+  // 15 sn'de cevap yoksa vazgeç; kart son kayıtlı veriyi "güncellenemedi" etiketiyle gösterir
+  const r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout?.(15000) });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }
