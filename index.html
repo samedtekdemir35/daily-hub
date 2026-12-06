@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Günlük</title>
+  <meta name="description" content="Her gün baktığım şeyler tek ekranda">
+  <meta name="theme-color" content="#f4f4f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Günlük">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="ptr" aria-hidden="true">↓</div>
+  <header class="top">
+    <div>
+      <h1>Günlük</h1>
+      <div id="today" class="muted"></div>
+    </div>
+    <div class="right">
+      <span id="updated" class="muted"></span>
+      <button id="refresh" aria-label="Yenile">⟳</button>
+    </div>
+  </header>
+  <main id="cards"></main>
+  <footer class="muted">Veri: Open-Meteo · ESPN · Frankfurter (ECB) · gold-api.com</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
