@@ -1,5 +1,5 @@
 // Uygulama kabuğu çevrimdışı açılsın diye. Veri istekleri (API) cache'lenmez; son veri localStorage'da.
-const CACHE = 'daily-hub-v3';
+const CACHE = 'daily-hub-v4';
 const SHELL = ['./', './index.html', './style.css', './app.js', './cards.js', './config.js',
   './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
 
@@ -17,7 +17,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
   e.respondWith(
-    fetch(e.request).then((res) => {
+    // no-cache: GitHub Pages'in 10 dk'lık HTTP önbelleğini atla, değişiklik hemen gelsin
+    fetch(e.request.url, { cache: 'no-cache' }).then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(e.request, copy));
       return res;
