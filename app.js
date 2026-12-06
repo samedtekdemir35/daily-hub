@@ -13,23 +13,39 @@ function read(key) { try { return JSON.parse(localStorage.getItem(key)); } catch
 
 const timeFmt = (t) => new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit' }).format(t);
 
-function shell() {
+function greet() {
+  const h = new Date().getHours();
+  document.getElementById('greet').textContent = h < 5 ? 'İyi geceler' : h < 12 ? 'Günaydın' : h < 18 ? 'İyi günler' : h < 22 ? 'İyi akşamlar' : 'İyi geceler';
   document.getElementById('today').textContent = new Intl.DateTimeFormat('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
-  main.innerHTML = CONFIG.cards.map((c, i) => `
-    <section class="card" id="card-${i}">
-      <header><h2>${c.title}</h2>${c.subtitle ? `<span class="sub">${c.subtitle}</span>` : ''}<span class="state"></span></header>
+}
+
+function shell() {
+  greet();
+  main.innerHTML = CONFIG.cards.map((c, i) => {
+    const [a1, a2] = c.accent || ['#2563eb', '#7c3aed'];
+    return `
+    <section class="card" id="card-${i}" style="--a1:${a1};--a2:${a2};--i:${i}">
+      <header>
+        <span class="ico">${c.icon || '•'}</span>
+        <div class="ttl"><h2>${c.title}</h2><span class="sub">${c.subtitle || ''}</span></div>
+        <span class="state"></span>
+      </header>
       <div class="body"><div class="skeleton"></div><div class="skeleton short"></div></div>
-    </section>`).join('');
+    </section>`;
+  }).join('');
   // önceki veriyi hemen göster (çevrimdışıyken de)
   CONFIG.cards.forEach((c, i) => {
     const cached = read(CACHE_KEY(i));
-    if (cached) setCard(i, cached.html, `eski · ${timeFmt(new Date(cached.t))}`);
+    if (cached) setCard(i, cached, `eski · ${timeFmt(new Date(cached.t))}`);
   });
 }
 
-function setCard(i, html, state = '') {
+// res: HTML string ya da { html, sub }
+function setCard(i, res, state = '') {
   const el = document.getElementById(`card-${i}`);
+  const html = typeof res === 'string' ? res : res.html;
   el.querySelector('.body').innerHTML = html;
+  if (res && res.sub) el.querySelector('.sub').textContent = res.sub;
   el.querySelector('.state').textContent = state;
   el.classList.toggle('stale', !!state);
 }
@@ -42,13 +58,14 @@ async function loadAll() {
     const fn = CARD_TYPES[c.type];
     try {
       if (!fn) throw new Error(`Bilinmeyen kart tipi: ${c.type}`);
-      const html = await fn(c);
-      setCard(i, html);
-      store(CACHE_KEY(i), { html, t: Date.now() });
+      const r = await fn(c);
+      const res = typeof r === 'string' ? { html: r } : r;
+      setCard(i, res);
+      store(CACHE_KEY(i), { ...res, t: Date.now() });
     } catch (err) {
       console.error(c.type, err);
       const cached = read(CACHE_KEY(i));
-      if (cached) setCard(i, cached.html, `güncellenemedi · ${timeFmt(new Date(cached.t))}`);
+      if (cached) setCard(i, cached, `güncellenemedi · ${timeFmt(new Date(cached.t))}`);
       else setCard(i, `<div class="error">Yüklenemedi. Yenilemek için dokun.</div>`);
     }
   }));
@@ -64,7 +81,7 @@ main.addEventListener('click', (e) => { if (e.target.closest('.error')) loadAll(
 // Uygulama tekrar öne gelince (1 dk'dan eskiyse) yenile
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && Date.now() - lastLoad > 60_000) {
-    document.getElementById('today').textContent = new Intl.DateTimeFormat('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+    greet();
     loadAll();
   }
 });

@@ -5,6 +5,8 @@ export const CONFIG = {
     {
       type: 'weather',
       title: 'Hava durumu',
+      icon: '🌤️',
+      accent: ['#38bdf8', '#6366f1'],   // kartın renk geçişi
       cities: [
         { name: 'Freiburg', lat: 47.999, lon: 7.842 },
         { name: 'Ilgın', lat: 38.279, lon: 31.914 },
@@ -15,18 +17,24 @@ export const CONFIG = {
       type: 'nbaPlayer',
       title: 'Alperen Şengün',
       subtitle: 'Houston Rockets',
+      icon: '🏀',
+      accent: ['#ce1141', '#f97316'],
       team: 'hou',          // ESPN takım kısaltması
       player: 'sengun',      // oyuncu adında aranacak parça (aksansız, küçük harf)
     },
     {
       type: 'soccerTeam',
       title: 'Galatasaray',
+      icon: '🦁',
+      accent: ['#a90432', '#fdb912'],
       teamId: '432',         // ESPN takım id
     },
     {
       type: 'soccerPlayer',
       title: 'Arda Güler',
       subtitle: 'Real Madrid',
+      icon: '⚽',
+      accent: ['#7c3aed', '#febe10'],
       teamId: '86',
       athleteId: '310452',
       // Maç puanı ücretsiz/anahtarsız bir API'de yok; puanlar Sofascore'da, dokununca açılır
@@ -35,6 +43,8 @@ export const CONFIG = {
     {
       type: 'currency',
       title: 'Döviz & altın',
+      icon: '💱',
+      accent: ['#d4a017', '#16a34a'],
     },
   ],
 
@@ -53,5 +63,7 @@ export const CONFIG = {
     'Spanish Supercopa': 'İspanya Süper Kupası',
     'Club Friendly': 'Hazırlık maçı',
     'FIFA Club World Cup': 'Kulüpler Dünya Kupası',
+    'Southwest Division': 'Güneybatı',
+    'Western Conference': 'Batı',
   },
 };

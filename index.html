@@ -20,16 +20,15 @@
   <div id="ptr" aria-hidden="true">↓</div>
   <header class="top">
     <div>
-      <h1>Günlük</h1>
-      <div id="today" class="muted"></div>
+      <div id="greet" class="greet"></div>
+      <h1 id="today"></h1>
     </div>
     <div class="right">
-      <span id="updated" class="muted"></span>
-      <button id="refresh" aria-label="Yenile">⟳</button>
+      <button id="refresh" aria-label="Yenile"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
     </div>
   </header>
   <main id="cards"></main>
-  <footer class="muted">Veri: Open-Meteo · ESPN · Frankfurter (ECB) · gold-api.com</footer>
+  <footer class="muted"><span id="updated"></span><br>Veri: Open-Meteo · ESPN · Frankfurter (ECB) · gold-api.com</footer>
   <script type="module" src="app.js"></script>
 </body>
 </html>
