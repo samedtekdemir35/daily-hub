@@ -29,6 +29,8 @@ export const CONFIG = {
       subtitle: 'Real Madrid',
       teamId: '86',
       athleteId: '310452',
+      // Maç puanı ücretsiz/anahtarsız bir API'de yok; puanlar Sofascore'da, dokununca açılır
+      links: [{ label: 'Maç puanları · Sofascore', url: 'https://www.sofascore.com/football/player/arda-guler/1091116' }],
     },
     {
       type: 'currency',

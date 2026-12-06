@@ -93,6 +93,11 @@ body {
 .fx-item { background: var(--bg); border-radius: 12px; padding: 8px 10px; }
 .fx-item span { display: block; font-size: 12px; color: var(--muted); }
 .fx-item b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.links a {
+  display: inline-block; padding: 7px 12px; border-radius: 10px; background: var(--bg);
+  color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600;
+}
 .note { font-size: 11px; color: var(--muted); margin-top: 8px; }
 
 .error { color: var(--loss); padding: 6px 0; cursor: pointer; }

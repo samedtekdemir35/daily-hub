@@ -189,7 +189,7 @@ export const CARD_TYPES = {
       html += `<div class="label">Son maç · ${esc(compName(last))} · ${esc(relDay(new Date(last.date)))}</div>${resultLine(last, card.teamId)}`;
       html += await playerInMatch(last, card).catch(() => '<div class="muted">Kadro bilgisi alınamadı</div>');
     }
-    return html || '<div class="muted">Maç bulunamadı</div>';
+    return (html || '<div class="muted">Maç bulunamadı</div>') + linksHtml(card);
   },
 
   async currency() {
@@ -212,6 +212,13 @@ export const CARD_TYPES = {
     <div class="note">Kur: ECB, ${esc(fxDate)} · Altın: ons $${f(gold.price, 0)} (${esc(when(gold.updatedAt))}), USD/TRY ile hesaplandı</div>`;
   },
 };
+
+// config'teki links: [{label, url}] -> kartın altında dış bağlantılar
+function linksHtml(card) {
+  if (!card.links?.length) return '';
+  return `<div class="links">${card.links.map((l) =>
+    `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>`;
+}
 
 async function playerInMatch(e, card) {
   const s = await getJSON(`${ESPN}/soccer/all/summary?event=${e.id}`);
